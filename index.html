@@ -3,222 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio</title>
+  <title>MBS — Designer &amp; Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;0,900;1,700;1,900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <nav class="nav">
-      <span class="nav-logo">MBS</span>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <p class="hero-greeting">Hi, I'm</p>
-      <h1 class="hero-name">Mike Bigshot</h1>
-      <p class="hero-title">Full-Stack Developer &amp; Designer</p>
-      <p class="hero-desc">I build clean, fast, and accessible web experiences.</p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  <!-- Persistent glowing orb background layer -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb--purple"></div>
+    <div class="orb orb--blue"></div>
+    <div class="orb orb--magenta"></div>
+  </div>
+
+  <main>
+
+    <!-- ─── HERO ─────────────────────────────────────────── -->
+    <section class="hero" id="hero">
+      <div class="hero__inner">
+        <span class="section-label">/ABOUT</span>
+        <h1 class="hero__headline">Designed<br>to ship.</h1>
+        <p class="hero__sub">Designer, builder, and product thinker based in Carlsbad, CA.</p>
+        <a href="#work" class="btn-ghost">See my work ↓</a>
+      </div>
+    </section>
+
+    <!-- ─── MARQUEE ────────────────────────────────────────── -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-content">Figma &nbsp;·&nbsp; Lovable &nbsp;·&nbsp; Framer &nbsp;·&nbsp; Claude &nbsp;·&nbsp; Midjourney &nbsp;·&nbsp; React &nbsp;·&nbsp; Tailwind &nbsp;·&nbsp; Supabase &nbsp;·&nbsp; Raycast &nbsp;·&nbsp; Notion &nbsp;·&nbsp;&nbsp;</span>
+        <span class="marquee-content">Figma &nbsp;·&nbsp; Lovable &nbsp;·&nbsp; Framer &nbsp;·&nbsp; Claude &nbsp;·&nbsp; Midjourney &nbsp;·&nbsp; React &nbsp;·&nbsp; Tailwind &nbsp;·&nbsp; Supabase &nbsp;·&nbsp; Raycast &nbsp;·&nbsp; Notion &nbsp;·&nbsp;&nbsp;</span>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="avatar-ring">
-        <div class="avatar">MB</div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="about">
-    <div class="container">
-      <h2 class="section-title">About Me</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>I'm a full-stack developer with a passion for crafting digital products that are both beautiful and functional. With experience across the full web stack, I enjoy turning complex problems into simple, elegant solutions.</p>
-          <p>When I'm not coding, you'll find me exploring new technologies, contributing to open source, or hiking with my camera.</p>
+    <!-- ─── WHAT I DO ──────────────────────────────────────── -->
+    <section class="section section--what" id="what">
+      <div class="container what__grid">
+        <div class="what__pull">
+          <p class="pull-quote">I collapse the distance between idea and shipped product.</p>
         </div>
-        <div class="about-stats">
-          <div class="stat">
-            <span class="stat-number">5+</span>
-            <span class="stat-label">Years Experience</span>
-          </div>
-          <div class="stat">
-            <span class="stat-number">30+</span>
-            <span class="stat-label">Projects Shipped</span>
-          </div>
-          <div class="stat">
-            <span class="stat-number">15+</span>
-            <span class="stat-label">Happy Clients</span>
-          </div>
-        </div>
+        <ol class="what__list">
+          <li class="what__item js-reveal">
+            <span class="item-number">01</span>
+            <div class="item-body">
+              <h3 class="item-title">Brand &amp; Visual Direction</h3>
+              <p class="item-desc">The full picture, from identity to interface</p>
+            </div>
+          </li>
+          <li class="what__item js-reveal">
+            <span class="item-number">02</span>
+            <div class="item-body">
+              <h3 class="item-title">Product Prototyping</h3>
+              <p class="item-desc">From sketch to functional prototype fast</p>
+            </div>
+          </li>
+          <li class="what__item js-reveal">
+            <span class="item-number">03</span>
+            <div class="item-body">
+              <h3 class="item-title">AI Creative Systems</h3>
+              <p class="item-desc">Building tools that make creative work faster</p>
+            </div>
+          </li>
+          <li class="what__item js-reveal">
+            <span class="item-number">04</span>
+            <div class="item-body">
+              <h3 class="item-title">Design Ops</h3>
+              <p class="item-desc">Scaling systems so teams ship with confidence</p>
+            </div>
+          </li>
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-alt" id="projects">
-    <div class="container">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid">
-        <article class="card">
-          <div class="card-tag">Web App</div>
-          <h3>TaskFlow</h3>
-          <p>A real-time project management tool built with React and Node.js, featuring drag-and-drop boards and team collaboration.</p>
-          <div class="card-tech">
-            <span>React</span><span>Node.js</span><span>Socket.IO</span>
+    <!-- ─── FEATURE CARD ──────────────────────────────────── -->
+    <section class="section section--feature" id="feature">
+      <div class="container">
+        <div class="feature-card">
+          <div class="feature-card__mesh" aria-hidden="true"></div>
+          <div class="feature-card__content">
+            <h2 class="feature-card__headline">Currently building with AI</h2>
+            <ul class="feature-card__list">
+              <li>Shipping full products with Lovable + Claude as the core build stack</li>
+              <li>Designing AI-assisted creative workflows that compress weeks into days</li>
+              <li>Building design systems that give teams the freedom to move fast</li>
+            </ul>
           </div>
-          <div class="card-links">
-            <a href="#" class="link">Live Demo</a>
-            <a href="#" class="link">GitHub</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-tag">E-Commerce</div>
-          <h3>ShopSphere</h3>
-          <p>A full-featured e-commerce platform with Stripe payments, inventory management, and an admin dashboard.</p>
-          <div class="card-tech">
-            <span>Next.js</span><span>PostgreSQL</span><span>Stripe</span>
-          </div>
-          <div class="card-links">
-            <a href="#" class="link">Live Demo</a>
-            <a href="#" class="link">GitHub</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-tag">Mobile</div>
-          <h3>TrailLog</h3>
-          <p>A hiking companion app that logs routes, elevation, and photos with offline map support.</p>
-          <div class="card-tech">
-            <span>React Native</span><span>Expo</span><span>SQLite</span>
-          </div>
-          <div class="card-links">
-            <a href="#" class="link">App Store</a>
-            <a href="#" class="link">GitHub</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-tag">API</div>
-          <h3>WeatherCore</h3>
-          <p>A high-throughput weather data aggregation API serving 50k+ daily requests with smart caching.</p>
-          <div class="card-tech">
-            <span>Python</span><span>FastAPI</span><span>Redis</span>
-          </div>
-          <div class="card-links">
-            <a href="#" class="link">Docs</a>
-            <a href="#" class="link">GitHub</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-tag">AI / ML</div>
-          <h3>DocuScan</h3>
-          <p>An AI-powered document parser that extracts structured data from PDFs using fine-tuned vision models.</p>
-          <div class="card-tech">
-            <span>Python</span><span>PyTorch</span><span>FastAPI</span>
-          </div>
-          <div class="card-links">
-            <a href="#" class="link">Demo</a>
-            <a href="#" class="link">GitHub</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-tag">DevOps</div>
-          <h3>DeployKit</h3>
-          <p>A CLI toolkit for zero-downtime deployments to AWS with rollback support and health-check automation.</p>
-          <div class="card-tech">
-            <span>Go</span><span>AWS SDK</span><span>Terraform</span>
-          </div>
-          <div class="card-links">
-            <a href="#" class="link">npm</a>
-            <a href="#" class="link">GitHub</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="skills">
-    <div class="container">
-      <h2 class="section-title">Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-group">
-          <h3>Frontend</h3>
-          <ul>
-            <li>React / Next.js</li>
-            <li>TypeScript</li>
-            <li>CSS / Tailwind</li>
-            <li>React Native</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Backend</h3>
-          <ul>
-            <li>Node.js / Express</li>
-            <li>Python / FastAPI</li>
-            <li>Go</li>
-            <li>GraphQL / REST</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Data &amp; Cloud</h3>
-          <ul>
-            <li>PostgreSQL / MySQL</li>
-            <li>Redis / MongoDB</li>
-            <li>AWS / GCP</li>
-            <li>Docker / Kubernetes</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3>Tools</h3>
-          <ul>
-            <li>Git / GitHub Actions</li>
-            <li>Terraform</li>
-            <li>Figma</li>
-            <li>Linux / Bash</li>
-          </ul>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section section-alt" id="contact">
-    <div class="container container-narrow">
-      <h2 class="section-title">Get In Touch</h2>
-      <p class="contact-intro">I'm open to new opportunities, collaborations, or just a chat about tech. Drop me a message!</p>
-      <form class="contact-form" id="contactForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required />
-          </div>
+    <!-- ─── SELECTED WORK ──────────────────────────────────── -->
+    <section class="section section--work" id="work">
+      <div class="container">
+        <h2 class="section-label section-label--large">/ Selected Work</h2>
+        <div class="work-grid">
+          <article class="work-card js-reveal">
+            <span class="work-card__tag">AI Product</span>
+            <h3 class="work-card__name">Lovable Build</h3>
+            <p class="work-card__desc">Shipped a full SaaS from prompt to production in 72 hours</p>
+          </article>
+          <article class="work-card js-reveal">
+            <span class="work-card__tag">Visual Design</span>
+            <h3 class="work-card__name">Brand System</h3>
+            <p class="work-card__desc">End-to-end identity for a B2B fintech startup</p>
+          </article>
+          <article class="work-card js-reveal">
+            <span class="work-card__tag">Systems</span>
+            <h3 class="work-card__name">Design Ops</h3>
+            <p class="work-card__desc">Component library and token system adopted by 4 teams</p>
+          </article>
+          <article class="work-card js-reveal">
+            <span class="work-card__tag">Creative Tech</span>
+            <h3 class="work-card__name">AI Workflow</h3>
+            <p class="work-card__desc">Automated image pipeline cutting production time by 60%</p>
+          </article>
         </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" placeholder="What's on your mind?" required></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-      </form>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <p>Built with care by Mike Bigshot &mdash; 2024</p>
-      <div class="footer-links">
-        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
       </div>
+    </section>
+
+    <!-- ─── HOW I WORK ─────────────────────────────────────── -->
+    <section class="section section--process" id="process">
+      <div class="container">
+        <h2 class="section-label section-label--large">/ How I Work</h2>
+        <ol class="process-list">
+          <li class="process-step js-reveal-slide">
+            <span class="step-number">01</span>
+            <div class="step-body">
+              <h3 class="step-title">Understand</h3>
+              <p class="step-sub">Dig into the problem before touching any tool</p>
+            </div>
+          </li>
+          <li class="process-step js-reveal-slide">
+            <span class="step-number">02</span>
+            <div class="step-body">
+              <h3 class="step-title">Define</h3>
+              <p class="step-sub">Decide what success looks like, then cut everything else</p>
+            </div>
+          </li>
+          <li class="process-step js-reveal-slide">
+            <span class="step-number">03</span>
+            <div class="step-body">
+              <h3 class="step-title">Build</h3>
+              <p class="step-sub">Ship something real, early and often</p>
+            </div>
+          </li>
+          <li class="process-step js-reveal-slide">
+            <span class="step-number">04</span>
+            <div class="step-body">
+              <h3 class="step-title">Ship</h3>
+              <p class="step-sub">Polish, launch, and iterate based on what actually happens</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ────────────────────────────────────────── -->
+  <footer class="footer" id="footer">
+    <div class="container footer__inner">
+      <a href="mailto:hello@mikebigshot.com" class="footer__email">hello@mikebigshot.com</a>
+      <a href="https://linkedin.com/in/mikebigshot" target="_blank" rel="noopener" class="footer__link">LinkedIn</a>
+      <p class="footer__tagline">Open to select projects.</p>
     </div>
   </footer>
 

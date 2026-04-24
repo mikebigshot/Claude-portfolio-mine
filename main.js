@@ -1,35 +1,21 @@
-document.getElementById('contactForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  const btn = this.querySelector('button[type="submit"]');
-  const original = btn.textContent;
-  btn.textContent = 'Sent!';
-  btn.disabled = true;
-  btn.style.background = 'var(--accent2)';
-  setTimeout(() => {
-    btn.textContent = original;
-    btn.disabled = false;
-    btn.style.background = '';
-    this.reset();
-  }, 3000);
-});
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Highlight active nav link on scroll
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
+if (prefersReduced) {
+  document.querySelectorAll('.js-reveal, .js-reveal-slide')
+    .forEach(el => el.classList.add('is-visible'));
+} else {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
+  );
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        navLinks.forEach((a) => {
-          a.style.color = a.getAttribute('href') === '#' + entry.target.id
-            ? 'var(--text)'
-            : '';
-        });
-      }
-    });
-  },
-  { rootMargin: '-40% 0px -55% 0px' }
-);
-
-sections.forEach((s) => observer.observe(s));
+  document.querySelectorAll('.js-reveal, .js-reveal-slide')
+    .forEach(el => observer.observe(el));
+}
